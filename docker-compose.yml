@@ -1,0 +1,35 @@
+services:
+  api:
+    build: ./backend
+    networks:
+      - frontend
+      - backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+  db:
+    image: postgres:16
+    networks:
+      - backend
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: devopsLabs
+  nginx:
+    build: ./nginx
+    networks:
+      - frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/dist:/public:ro
+
+networks:
+  frontend:
+  backend:
+
+volumes:
+  postgres_data:
